@@ -1,0 +1,249 @@
+---
+// Página de enlaces (slappyer.com/links). No sale en el menú: solo se llega con la dirección.
+// Los enlaces se editan en src/data/links.js
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { LINKS } from "../data/links.js";
+
+const ICONS = {
+  instagram: "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm11.5 1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+  tiktok: "M14.5 2h3a5.4 5.4 0 0 0 4 3.9v3a8.6 8.6 0 0 1-4-1v7.2A6 6 0 1 1 11.6 9v3.2a2.8 2.8 0 1 0 2.9 2.8V2Z",
+  youtube: "M23 12s0-3.3-.4-4.9a2.6 2.6 0 0 0-1.8-1.8C19.2 5 12 5 12 5s-7.2 0-8.8.4a2.6 2.6 0 0 0-1.8 1.8C1 8.7 1 12 1 12s0 3.3.4 4.9a2.6 2.6 0 0 0 1.8 1.8C4.8 19 12 19 12 19s7.2 0 8.8-.4a2.6 2.6 0 0 0 1.8-1.8C23 15.3 23 12 23 12Zm-13 3.8V8.2l6.5 3.8-6.5 3.8Z",
+  strava: "M10.6 2 6.2 10.6h2.6L10.6 7l1.8 3.6H15L10.6 2Zm6.7 9.7-3 5.9-3.1-5.9H8.7l5.6 10.3 5.5-10.3h-2.5Z",
+  linkedin: "M6.9 8A1.9 1.9 0 1 1 7 4.3 1.9 1.9 0 0 1 6.9 8ZM5 10h3.8v10H5V10Zm6.2 0H15v1.4h.1a4 4 0 0 1 3.6-2c3.8 0 4.4 2.5 4.4 5.8V20h-3.8v-4.2c0-1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3V20h-3.8V10Z",
+  web: "M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 6v8h16v-8H4Zm0-4v2h16V6H4Z",
+  link: "M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 4.2V18h16V8.2l-8 5.6-8-5.6ZM5.2 6l6.8 4.8L18.8 6H5.2Z",
+  tag: "M3 3h8.5L21.5 13 13 21.5 3 11.5V3Zm4.6 2.9a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Z"
+};
+
+const isExternal = (url) => /^https?:/.test(url);
+const relFor = (link) => {
+  if (!isExternal(link.url)) return undefined;
+  return link.sponsored ? "noopener sponsored" : "noreferrer";
+};
+---
+
+<BaseLayout
+  title="Links - slappyer"
+  description="Todos los enlaces de Rafael Andrés (@slappyer): Instagram, TikTok, YouTube, descuentos y contacto."
+>
+  <main class="links-page">
+    <div class="links-photo">
+      <picture>
+        <source media="(min-width: 860px)" srcset="/images/links-rafa.jpg" width="996" height="1172" />
+        <img
+          src="/images/links-rafa-movil.jpg"
+          alt="Rafael Andrés de brazos cruzados, con casco, gafas y maillot de ciclismo, junto al mar"
+          width="1350"
+          height="1112"
+          fetchpriority="high"
+        />
+      </picture>
+    </div>
+
+    <div class="links-content">
+      <img class="links-logo" src="/logos/logo-slappyer.png" alt="Slappyer" width="652" height="146" />
+      <h1>Rafael Andrés</h1>
+      <p class="links-bio">Marketer digital, creador de contenido y triatleta</p>
+
+      <ul class="links-list">
+        {
+          LINKS.map((link) => (
+            <li>
+              <a
+                class:list={["links-item", { "is-featured": link.featured }]}
+                href={link.url}
+                target={isExternal(link.url) ? "_blank" : undefined}
+                rel={relFor(link)}
+              >
+                <svg class="links-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={ICONS[link.icon] ?? ICONS.web} />
+                </svg>
+                <span class="links-text">
+                  <strong>{link.title}</strong>
+                  {link.detail && <span>{link.detail}</span>}
+                </span>
+                <svg class="links-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <button type="button" class="links-cookies" data-cookie-settings>Cookies</button>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .links-photo {
+    height: 38svh;
+    min-height: 240px;
+    overflow: hidden;
+    background: #23272b;
+  }
+
+  .links-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  .links-content {
+    width: min(100% - 2.5rem, 460px);
+    margin-inline: auto;
+    padding: 1.6rem 0 7rem;
+  }
+
+  .links-logo {
+    display: block;
+    width: 108px;
+    height: auto;
+    margin-left: -5px;
+  }
+
+  .links-content h1 {
+    margin: 1.1rem 0 0;
+    font-family: "Barlow", sans-serif;
+    font-size: clamp(1.6rem, 10.3vw, 3.4rem);
+    white-space: nowrap;
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .links-bio {
+    margin: 0.6rem 0 1.5rem;
+    line-height: 1.5;
+  }
+
+  .links-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 66px;
+    padding: 0.7rem 1.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .links-item:hover {
+    border-color: var(--accent);
+  }
+
+  .links-item:focus-visible,
+  .links-cookies:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  .links-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .links-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    line-height: 1.35;
+  }
+
+  .links-text strong {
+    font-weight: 600;
+  }
+
+  .links-text span {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .links-arrow {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s ease;
+  }
+
+  .links-item:hover .links-arrow {
+    transform: translateX(3px);
+  }
+
+  .links-item.is-featured {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #181818;
+  }
+
+  .links-item.is-featured .links-text span {
+    color: inherit;
+  }
+
+  .links-item.is-featured:hover {
+    background: #ff6d42;
+  }
+
+  .links-cookies {
+    margin-top: 1.4rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.82rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  @media (min-width: 860px) {
+    .links-page {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      min-height: 100svh;
+    }
+
+    .links-photo {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+    }
+
+    .links-content {
+      align-self: center;
+      padding: 3rem 0;
+    }
+
+    .links-content h1 {
+      font-size: clamp(2.6rem, 5vw, 3.4rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links-item,
+    .links-arrow {
+      transition: none;
+    }
+  }
+</style>
