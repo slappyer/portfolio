@@ -69,7 +69,6 @@ export async function POST(context) {
     const body = await request.json();
     const name = (body?.name ?? "").toString().trim();
     const email = (body?.email ?? "").toString().trim();
-    const service = (body?.service ?? "").toString().trim();
     const message = (body?.message ?? "").toString().trim();
     const honeypot = (body?.website ?? "").toString().trim();
     const elapsed = Number(body?.elapsed ?? 0);
@@ -82,7 +81,7 @@ export async function POST(context) {
       return json({ ok: true });
     }
 
-    if (!name || !email || !service || !message) {
+    if (!name || !email || !message) {
       return json({ ok: false, error: "Faltan campos obligatorios." }, 400);
     }
 
@@ -113,12 +112,11 @@ export async function POST(context) {
       from: fromAddress,
       to: env("CONTACT_TO"),
       replyTo: email,
-      subject: `Nuevo contacto: ${name} - ${service}`,
-      text: `Nombre: ${name}\nCorreo: ${email}\nServicio: ${service}\n\nMensaje:\n${message}`,
+      subject: `Nuevo contacto: ${name}`,
+      text: `Nombre: ${name}\nCorreo: ${email}\n\nMensaje:\n${message}`,
       html: `
         <p><strong>Nombre:</strong> ${escapeHtml(name)}</p>
         <p><strong>Correo:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Servicio:</strong> ${escapeHtml(service)}</p>
         <p><strong>Mensaje:</strong></p>
         <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
       `

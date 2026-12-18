@@ -22,15 +22,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
           <label for="contact-email">Correo</label>
           <input id="contact-email" name="email" type="email" autocomplete="email" required />
         </div>
-        <div class="field">
-          <label for="contact-service">Servicio</label>
-          <select id="contact-service" name="service" required>
-            <option value="" disabled selected>Selecciona un servicio</option>
-            <option value="Diagnóstico y Estrategia Social">Diagnóstico y Estrategia Social</option>
-            <option value="Producción de Contenido y Cobertura de Eventos">Producción de Contenido y Cobertura de Eventos</option>
-            <option value="Social Media & Community Management Always-on">Social Media & Community Management Always-on</option>
-          </select>
-        </div>
       </div>
       <div class="field">
         <label for="contact-message">Mensaje</label>
@@ -115,7 +106,6 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? "";
     const data = {
       name: form.querySelector("#contact-name")?.value ?? "",
       email: form.querySelector("#contact-email")?.value ?? "",
-      service: form.querySelector("#contact-service")?.value ?? "",
       message: form.querySelector("#contact-message")?.value ?? "",
       website: form.querySelector("#contact-website")?.value ?? "",
       elapsed: Date.now() - loadedAt,
